@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Sirius Compiler</title>
+
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  
+  <div class="top">
+    <div class="logo">Sirius Compiler</div>
+
+    <div class="buttons">
+      <button id="btnC" class="selected" onclick="chooseLanguage('c')">C</button>
+      <button id="btnCpp" onclick="chooseLanguage('cpp')">C++</button>
+      <button id="btnJava" onclick="chooseLanguage('java')">Java</button>
+    </div>
+  </div>
+
+  
+  <div class="left">
+    <button id="runButton" onclick="runCode()">Run</button>
+    <textarea id="code"></textarea>
+  </div>
+
+  
+  <div class="right">
+    <h3>Output</h3>
+    <div id="output">Output will appear here</div>
+
+    <h3>Input (if needed)</h3>
+    <textarea id="inputBox"></textarea>
+  </div>
+
+  
+  <script src="script.js"></script>
+
+</body>
+</html>

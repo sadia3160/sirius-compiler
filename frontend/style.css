@@ -1,0 +1,90 @@
+
+
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #f2f2f2;
+}
+
+.top {
+  background: white;
+  padding: 15px 25px;
+  border-bottom: 1px solid #ccc;
+  overflow: hidden;
+}
+
+
+.logo {
+  float: left;
+  font-size: 24px;
+  font-weight: bold;
+  color: darkblue;
+}
+
+
+.buttons {
+  float: right;
+}
+
+.buttons button {
+  padding: 8px 18px;
+  margin-left: 5px;
+  font-size: 15px;
+  cursor: pointer;
+  border: 1px solid darkblue;
+  background: white;
+  color: darkblue;
+}
+
+
+.selected {
+  background: darkblue !important;
+  color: white !important;
+}
+
+
+.left {
+  float: left;
+  width: 55%;
+  padding: 15px;
+}
+
+
+.right {
+  float: right;
+  width: 35%;
+  padding: 15px;
+}
+
+textarea {
+  width: 100%;
+  height: 350px;
+  font-size: 16px;
+  font-family: monospace;
+}
+
+#inputBox {
+  height: 60px;
+}
+
+#runButton {
+  background: orange;
+  border: none;
+  padding: 10px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  display: block;        
+  margin-left: auto;     
+}
+
+#output {
+  background: white;
+  border: 1px solid #ccc;
+  height: 250px;
+  padding: 10px;
+  font-family: monospace;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
