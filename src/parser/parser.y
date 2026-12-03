@@ -5,7 +5,7 @@
 #include "ast.hpp"
 
 extern int yylex();
-extern int line_no:
+extern int line_no;
 
 std::vector<std::string> lang = "c";
 std::vector<std::string> syntax_errors;
@@ -54,6 +54,7 @@ void yyerror(const char *s){
 /* */
 
 %%
+
 
 
 
