@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+#include "ast.hpp"
+
 int line_no = 1;
 std::vector<std::string> matched_tokens;
 std::vector<std::string> lexical_errors;
