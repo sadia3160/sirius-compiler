@@ -1,4 +1,3 @@
-cpp
 #ifndef SYMBOL_TABLE_HPP
 #define SYMBOL_TABLE_HPP
 
@@ -10,21 +9,21 @@ cpp
 
 struct SymbolInfo {
     std::string name;
-    std::string type;   // "int", "float", "bool"
-    int scope_level;    // 0 = global/main, 1+ = nested blocks
+    std::string type;   
+    int scope_level;  
     int line_declared;
 };
 
 class SymbolTable {
 private:
-    // Stack of active scopes: scopes.back() is the innermost current block
+    
     std::vector<std::unordered_map<std::string, SymbolInfo>> scopes;
-    // Keeps a record of all symbols declared during compilation for display
+    
     std::vector<SymbolInfo> all_symbols_log;
 
 public:
     SymbolTable() {
-        // Start with global/root scope (level 0)
+        
         enter_scope();
     }
 
@@ -42,11 +41,11 @@ public:
         }
     }
 
-    // Insert into current (innermost) scope. Returns false if already declared in THIS scope.
+    
     bool declare(const std::string& name, const std::string& type, int line) {
         auto& current = scopes.back();
         if (current.find(name) != current.end()) {
-            return false; // Redeclaration in same scope!
+            return false; 
         }
         SymbolInfo info{name, type, current_scope_level(), line};
         current[name] = info;
@@ -54,7 +53,7 @@ public:
         return true;
     }
 
-    // Search from innermost scope outward to global scope
+    
     SymbolInfo* lookup(const std::string& name) {
         for (int i = static_cast<int>(scopes.size()) - 1; i >= 0; --i) {
             auto it = scopes[i].find(name);
@@ -62,7 +61,7 @@ public:
                 return &it->second;
             }
         }
-        return nullptr; // Not found in any active scope
+        return nullptr; 
     }
 
     void print_table(std::ostream& out) const {
@@ -83,4 +82,4 @@ public:
 };
 
 #endif
-Use code with caution.
+
