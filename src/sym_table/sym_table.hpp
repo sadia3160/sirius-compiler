@@ -1,0 +1,85 @@
+#ifndef SYMBOL_TABLE_HPP
+#define SYMBOL_TABLE_HPP
+
+#include <iostream>
+#include <string>
+#include <vector>
+#include <unordered_map>
+#include <iomanip>
+
+struct SymbolInfo {
+    std::string name;
+    std::string type;   
+    int scope_level;  
+    int line_declared;
+};
+
+class SymbolTable {
+private:
+    
+    std::vector<std::unordered_map<std::string, SymbolInfo>> scopes;
+    
+    std::vector<SymbolInfo> all_symbols_log;
+
+public:
+    SymbolTable() {
+        
+        enter_scope();
+    }
+
+    int current_scope_level() const {
+        return static_cast<int>(scopes.size()) - 1;
+    }
+
+    void enter_scope() {
+        scopes.push_back({});
+    }
+
+    void exit_scope() {
+        if (scopes.size() > 1) {
+            scopes.pop_back();
+        }
+    }
+
+    
+    bool declare(const std::string& name, const std::string& type, int line) {
+        auto& current = scopes.back();
+        if (current.find(name) != current.end()) {
+            return false; 
+        }
+        SymbolInfo info{name, type, current_scope_level(), line};
+        current[name] = info;
+        all_symbols_log.push_back(info);
+        return true;
+    }
+
+    
+    SymbolInfo* lookup(const std::string& name) {
+        for (int i = static_cast<int>(scopes.size()) - 1; i >= 0; --i) {
+            auto it = scopes[i].find(name);
+            if (it != scopes[i].end()) {
+                return &it->second;
+            }
+        }
+        return nullptr; 
+    }
+
+    void print_table(std::ostream& out) const {
+        out << std::left
+            << std::setw(15) << "Name"
+            << std::setw(10) << "Type"
+            << std::setw(14) << "Scope Level"
+            << std::setw(15) << "Line Declared" << "\n";
+        out << std::string(54, '-') << "\n";
+        for (const auto& sym : all_symbols_log) {
+            out << std::left
+                << std::setw(15) << sym.name
+                << std::setw(10) << sym.type
+                << std::setw(14) << sym.scope_level
+                << std::setw(15) << sym.line_declared << "\n";
+        }
+    }
+};
+
+#endif
+
