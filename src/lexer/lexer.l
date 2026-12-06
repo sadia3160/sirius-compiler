@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "ast.hpp"
+#include "parser.tab.hpp"
 
 int line_no = 1;
 std::vector<std::string> matched_tokens;
@@ -41,7 +42,7 @@ STRING_LIT  \"[^\"]*\"
 "#include"[ \t]*<[^>]+>                         {            }
 "using"[ \t]+"namespace"[ \t]+"std"[ \t]*";"    {            }
 
-/* KEYWORDS */
+
 
 "int"                           { add_token("KEYWORD", yytext); return TOK_INT;  }          
 "float"                         { add_token("KEYWORD", yytext); return TOK_FLOAT;  }  
@@ -64,7 +65,7 @@ STRING_LIT  \"[^\"]*\"
 "endl"                          { add_token("IO_KEYWORD", yytext); return TOK_ENDL;  } 
 "System.out.println"            { add_token("IO_KEYWORD", yytext); return TOK_PRINTLN;  } 
 
-/* LITERALS */
+
 
 "true"                          { add_token("BOOL_LIT", yytext); yylval.bool_val = true; return TOK_BOOL_LIT;  }
 "false"                         { add_token("BOOL_LIT", yytext); yylval.bool_val = false; return TOK_BOOL_LIT;  }
@@ -72,11 +73,11 @@ STRING_LIT  \"[^\"]*\"
 {INT_LIT}                       { add_token("INT_LIT", yytext); yylval.int_val = atoi(yytext); return TOK_INT_LIT;  }
 {STRING_LIT}                    { add_token("STRING_LIT", yytext); yylval.str_val = new std::string(yytext); return TOK_STRING_LIT;  }
 
-/ *IDENTIFIERS */
+
 
 {ID}                            { add_token("IDENTIFIER", yytext); yylval.str_val = new std::string(yytext); return TOK_ID;  }
 
-/ *OPERATORS */
+
 
 "<<"                            { add_token("OP", yytext); return TOK_SHL;  } 
 "<="                            { add_token("OP", yytext); return TOK_LE;  } 
@@ -96,7 +97,7 @@ STRING_LIT  \"[^\"]*\"
 "/"                             { add_token("OP", yytext); return TOK_DIV;  } 
 "%"                             { add_token("OP", yytext); return TOK_MOD;  } 
 
-/* DELIMS */
+
 
 "{"                             { add_token("DELIM", yytext); return TOK_LBRACE;  } 
 "}"                             { add_token("DELIM", yytext); return TOK_RBRACE;  } 
@@ -107,7 +108,7 @@ STRING_LIT  \"[^\"]*\"
 ";"                             { add_token("DELIM", yytext); return TOK_SEMI;  } 
 ","                             { add_token("DELIM", yytext); return TOK_COMMA;  } 
 
-/* ERROR */
+
 .                               {
                                     lexical_errors.push_back("Lexical Error at Line " +std::to_string(line_no)+ ": Invalid character '"+std::string(yytext)+"'");
                                 }

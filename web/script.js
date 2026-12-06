@@ -54,48 +54,34 @@ function chooseLanguage(name) {
 
 
 function runCode() {
-
-  
-  var languageId = 50;                  
-  if (language == "cpp") { languageId = 54; }
-  if (language == "java") { languageId = 62; }
-
   var sourceCode = document.getElementById("code").value;
-  var inputText = document.getElementById("inputBox").value;
+  var outputDiv = document.getElementById("output");
 
-  document.getElementById("output").innerText = "Running, please wait...";
+  outputDiv.style.color = "black";
+  outputDiv.innerText = "Running, please wait...";
 
-  
-  fetch("https://ce.judge0.com/submissions?base64_encoded=false&wait=true", {
+  fetch("/compile", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      language_id: languageId,
-      source_code: sourceCode,
-      stdin: inputText
+      lang: language,
+      code: sourceCode
     })
   })
   .then(function (response) {
     return response.json();
   })
   .then(function (result) {
-    
-
-    if (result.compile_output) {
-      
-      document.getElementById("output").innerText = result.compile_output;
-    } else if (result.stderr) {
-      
-      document.getElementById("output").innerText = result.stderr;
-    } else if (result.stdout) {
-      
-      document.getElementById("output").innerText = result.stdout;
+    if (result.errors) {
+      outputDiv.style.color = "red";
+      outputDiv.innerText = result.errors;
     } else {
-      document.getElementById("output").innerText = "No output";
+      outputDiv.style.color = "black";
+      outputDiv.innerText = result.output || "No output";
     }
   })
   .catch(function (error) {
-    
-    document.getElementById("output").innerText = "Something went wrong. Please check your internet connection.";
+    outputDiv.style.color = "red";
+    outputDiv.innerText = "Could not connect to Flask server.";
   });
 }
